@@ -1,0 +1,52 @@
+---
+import { siteConfig } from '../../config/site';
+import { t } from '../../i18n/current';
+import { navCurrent, navLabelFor } from '../../lib/nav';
+import { isExternalUrl } from '../../lib/site';
+import Icon from '../common/Icon.astro';
+
+interface Props {
+  section?: string;
+}
+const { section } = Astro.props;
+const path = Astro.url.pathname;
+
+const fallbackTitles: Record<string, string> = {
+  '/': siteConfig.labels.diary,
+  '/posts': t('nav.posts'),
+  '/friends': t('nav.friends'),
+  '/about': t('nav.about'),
+};
+
+const fallbackIcons: Record<string, string> = {
+  '/': 'i-book',
+  '/posts': 'i-file',
+  '/friends': 'i-link',
+  '/about': 'i-user',
+};
+
+const items = siteConfig.bottomNav.items.map((item) => {
+  const external = isExternalUrl(item.link);
+
+  return {
+    href: item.link,
+    external,
+    title: item.title ?? navLabelFor(siteConfig.nav, item.link) ?? fallbackTitles[item.link] ?? item.link,
+    icon: item.icon ?? fallbackIcons[item.link] ?? (external ? 'i-external' : 'i-link'),
+  };
+});
+---
+
+<nav class="a-bottomnav" aria-label={t('nav.bottom')}>
+  {items.map((item) => (
+    <a
+      href={item.href}
+      target={item.external ? '_blank' : undefined}
+      rel={item.external ? 'noopener' : undefined}
+      aria-current={navCurrent(item.href, path, section)}
+    >
+      <Icon name={item.icon} />
+      <span>{item.title}</span>
+    </a>
+  ))}
+</nav>
