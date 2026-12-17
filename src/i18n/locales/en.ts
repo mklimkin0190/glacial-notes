@@ -41,8 +41,8 @@ const messages = {
   'common.collapse': 'Collapse',
   'common.untitled': 'Untitled',
 
-  'content.post': 'Article',
-  'content.postLower': 'article',
+  'content.post': 'Blog',
+  'content.postLower': 'blog',
   'content.page': 'Page',
   'content.lockedPost': 'Locked article',
   'description.lockedDaily': 'This {diary} is locked',
@@ -86,7 +86,7 @@ const messages = {
   'home.emptyNote': 'The first one is always the hardest. Even a single line counts.',
   'home.pagination': '{diary} pagination',
 
-  'posts.title': 'Articles',
+  'posts.title': 'Posts',
   'posts.metaSorted': 'Most recent first',
   'posts.metaTotal': '{entries} total',
   'posts.metaPinned': '{pinned}',

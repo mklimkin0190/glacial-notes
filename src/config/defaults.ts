@@ -131,7 +131,7 @@ const LOCALE_DEFAULTS: Record<SiteLang, LocaleDefaults> = {
     ],
   },
   en: {
-    home: { title: 'Diary', subtitle: 'One entry at a time, the days take shape.' },
+    home: { title: 'Diary', subtitle: ' ' },
     labels: { diary: 'Diary' },
     nav: [
       { title: 'Diary', link: '/' },
