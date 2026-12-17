@@ -689,7 +689,7 @@ html[data-theme-pref="system"] .a-ico-auto { display: block; }
 .a-month-label {
   margin: 0;
   text-align: left;
-  font-family: var(--font-sans);
+  font-family: var(--font-mono);
   font-weight: 400;
   font-size: 12px;
   line-height: 1.6;
@@ -4097,6 +4097,7 @@ html.dark .a-fold-toggle .a-chev { color: hsl(var(--rose)); }
   color: hsl(var(--muted-foreground));
 }
 .a-endmark-text {
+  font-family: var(--font-mono);
   flex: 0 0 auto;
   font-size: 11px;
   letter-spacing: .18em;
