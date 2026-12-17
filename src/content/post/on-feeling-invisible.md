@@ -1,7 +1,7 @@
 ---
 title: On feeling invisible
 date: 2026-12-16 23:03:00
-description: To have the audacity to tell about yourself.
+description: The audacity to tell about yourself.
 categories: [blog]
 tags: [writing, blog, social skills, self-expression, loneliness, homesick]
 keywords: []
