@@ -32,6 +32,14 @@ export const siteConfig = defineSiteConfig({
     { title: 'Archives', link: '/archives' },
     { title: 'RSS', link: '/feed.xml' },
   ],
+  bottomNav: {
+    enabled: true,
+    items: [
+      { title: 'Diary', link: '/' },
+      { title: 'Blog', link: '/posts' },
+      { title: 'About', link: '/about' },
+    ]
+  },
   rss: {
     enabled: true,
     default: { enabled: true, scope: 'all' },
