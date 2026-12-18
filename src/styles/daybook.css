@@ -1956,7 +1956,7 @@ html[data-demo="empty"] .a-pager--feed { display: none; }
 :is(.a-prose, .a-entry-text) ol { padding-left: 1.4em; }
 :is(.a-prose, .a-entry-text) li { margin: .45em 0; padding-left: .15em; }
 :is(.a-prose, .a-entry-text) li::marker { color: hsl(var(--muted-foreground)); }
-:is(.a-prose, .a-entry-text) a {
+:is(.a-prose, .a-entry-text, .a-comments-disabled) a {
   color: hsl(var(--rose));
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -2167,6 +2167,7 @@ html[data-demo="empty"] .a-pager--feed { display: none; }
 }
 .a-article-end a:hover { color: hsl(var(--rose)); }
 .a-article-end-note { font-size: 11px; letter-spacing: .1em; color: hsl(var(--muted-foreground)); }
+
 
 /* 留言：真 Twikoo（ROUND9 §3，零新增颜色，全部取既有 token） */
 .a-comments {
@@ -4104,6 +4105,14 @@ html.dark .a-fold-toggle .a-chev { color: hsl(var(--rose)); }
   color: hsl(var(--muted-foreground));
   font-variant-numeric: tabular-nums;
 }
+.a-comments-disabled {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  margin-top: 24px;
+  color: hsl(var(--muted-foreground));
+}
+
 
 .a-footer-doodle {
   margin-top: 24px;

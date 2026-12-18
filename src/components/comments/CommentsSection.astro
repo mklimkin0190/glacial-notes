@@ -15,12 +15,18 @@ const options = commentOptions(comments);
 ---
 
 {
-  options.enabled && (
+  options.enabled ? (
     <section class:list={['a-comments', className]} aria-labelledby={titleId}>
       <h2 id={titleId}>
         <svg class="a-h2-star" aria-hidden="true"><use href="#i-star" /></svg>{t('common.comments')}
       </h2>
       <Comments client:visible options={options} />
     </section>
-  )
+    ) : (
+      <section class="a-comments-disabled">
+        Comments are disabled because I believe in meaningful and thoughtful human interaction.
+        <br/>If you're up for a conversation, please feel free to drop me a message at <a href="mailto:0190@glacialnotes.com">0190@glacialnotes.com</a>.
+        I read every email and will respond as soon as I can.
+      </section>
+    )
 }

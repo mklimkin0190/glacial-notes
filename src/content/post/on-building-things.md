@@ -4,7 +4,19 @@ date: 2026-12-18 12:47:00
 description: Taking pride in your creations.
 categories: [blog]
 tags: [software, blog, building, ai, paradigm shift, work]
-keywords: []
+keywords:
+  [
+    llm,
+    ai,
+    software engineering,
+    genai,
+    ai software,
+    agentic development,
+    claude code,
+    chatgpt,
+    copilot,
+    agent-driven development,
+  ]
 ---
 
 My biggest passion is building things.
