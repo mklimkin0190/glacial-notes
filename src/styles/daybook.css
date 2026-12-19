@@ -39,7 +39,8 @@
   --page-bg: linear-gradient(to top, #EBEDEE 0, #FDFBFB 768px);
   --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
   --font-bold: "DM Sans Variable", system-ui, sans-serif;
-  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  /* --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace; */
+  --font-mono: "Space Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
 
   /* 版式尺（可整段替换） */
   --wrap: 1080px;
@@ -736,7 +737,7 @@ html[data-theme-pref="system"] .a-ico-auto { display: block; }
 .a-day-time {
   display: block;
   margin-top: 5px;
-  font: 400 11.5px/1.6 var(--font-sans);
+  font: 400 10px/1.6 var(--font-mono);
   font-variant-numeric: tabular-nums;
   letter-spacing: .06em;
   color: hsl(var(--muted-foreground));
@@ -751,7 +752,7 @@ html[data-theme-pref="system"] .a-ico-auto { display: block; }
 }
 .a-day-num {
   font-family: var(--font-mono);
-  font-size: 27px;
+  font-size: 25px;
   line-height: 1;
   letter-spacing: -.01em;
   color: hsl(var(--rose));
@@ -1808,16 +1809,16 @@ html[data-demo="empty"] .a-pager--feed { display: none; }
   align-self: start;
   text-align: right;
 }
-.a-dr-year { font-size: 11px; letter-spacing: .16em; color: hsl(var(--muted-foreground)); font-variant-numeric: tabular-nums; }
+.a-dr-year { font-size: 11px; letter-spacing: .16em; color: hsl(var(--muted-foreground)); font-variant-numeric: tabular-nums; font-family: var(--font-mono); }
 .a-dr-day {
   font-family: var(--font-mono);
   margin-top: 4px;
-  font-size: 36px;
+  font-size: 34px;
   line-height: 1;
   color: hsl(var(--rose));
   font-variant-numeric: tabular-nums;
 }
-.a-dr-wd { margin-top: 8px; font-size: 11px; letter-spacing: .2em; color: hsl(var(--muted-foreground)); }
+.a-dr-wd { font-family: var(--font-mono); margin-top: 8px; font-size: 11px; letter-spacing: .1em; color: hsl(var(--muted-foreground)); }
 .a-dr-cat {
   margin-top: 18px;
   padding-top: 12px;
@@ -3467,7 +3468,7 @@ a.a-drawer-link[aria-current]::after {
     padding-top: 1px;
   }
   .a-day-num { font-size: 25px; line-height: 1.15; }
-  .a-day-wd { margin-top: 3px; font-size: 10px; font-weight: inherit; letter-spacing: 0; }
+  .a-day-wd { font-family: var(--font-mono); margin-top: 3px; font-size: 10px; font-weight: inherit; letter-spacing: 0; }
   .a-entry-time { margin-bottom: 5px; font-size: 10px; letter-spacing: .06em; }
   .a-entry-title { margin-bottom: 4px; font-size: 16px; line-height: 1.55; }
   .a-entry-text { font-size: 15px; line-height: 1.9; }
@@ -4058,6 +4059,7 @@ html.dark .a-fold-toggle .a-chev { color: hsl(var(--rose)); }
   height: auto;
   margin-left: 6px;
   color: hsl(var(--muted-foreground));
+  stroke: hsl(var(--rose));
   opacity: .9;
   align-self: center;
   pointer-events: none;

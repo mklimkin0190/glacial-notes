@@ -1,6 +1,7 @@
 import { defineSiteConfig } from './define';
 import '@fontsource-variable/dm-sans';
 import '@fontsource-variable/instrument-sans';
+import '@fontsource/space-mono';
 
 export const siteConfig = defineSiteConfig({
   title: 'Glacial Notes',
