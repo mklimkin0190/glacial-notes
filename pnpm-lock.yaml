@@ -276,6 +276,12 @@ importers:
       '@biomejs/biome':
         specifier: 2.6.2
         version: 2.6.2
+      '@fontsource/dm-sans':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/instrument-sans':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@mdx-js/mdx':
         specifier: 3.1.1
         version: 3.1.1
@@ -303,6 +309,9 @@ importers:
       mdast-util-directive:
         specifier: 3.1.0
         version: 3.1.0
+      opentype.js:
+        specifier: ^2.0.2
+        version: 2.0.2
       oxc-transform-react:
         specifier: 0.145.0
         version: 0.145.0
@@ -817,6 +826,12 @@ packages:
 
   '@fontsource-variable/newsreader@5.3.1':
     resolution: {integrity: sha512-4Q0C5ZKVhL2s6H89ZGsbqdSkA7mc4mcbjw1281TLggSU5ukNrCmF4Ut+4FQmirV/uXzqJ8bw68oe6xRs+tDf3A==}
+
+  '@fontsource/dm-sans@5.3.1':
+    resolution: {integrity: sha512-qe5M3z4+aqz7XsfqUCCNnLDnjb1K/NbejQMdgtEECgT2skQLzFpStZrJFPkNRUoNhZaejt6xba57uA+FRyEzJg==}
+
+  '@fontsource/instrument-sans@5.3.1':
+    resolution: {integrity: sha512-7hsh0pFGn3jEAUkN5cxGUurdRQiUr/6RTdDbLMVpSk7Xj5gNnp2U81cwghtlzsb7cUJhZB5/ahVDzJhthaZcvg==}
 
   '@fontsource/space-mono@5.3.1':
     resolution: {integrity: sha512-9GvOsaKXmry6gyltiNRn9fziPrYSHnAL6icqdl5KSujwjFFLaaaBjjSpZHg93LLYeoO9CQTTGpq+BH/bTmifDw==}
@@ -2608,6 +2623,10 @@ packages:
   oniguruma-to-es@4.3.6:
     resolution: {integrity: sha512-csuQ9x3Yr0cEIs/Zgx/OEt9iBw9vqIunAPQkx19R/fiMq2oGVTgcMqO/V3Ybqefr1TBvosI6jU539ksaBULJyA==}
 
+  opentype.js@2.0.2:
+    resolution: {integrity: sha512-LliKRkSHBh8+muxnIv+d+C09WDH8KOJWttdsbRDpekgfSet0KkhbVVFPci+W8D+ijV52VhPvTipL+6FuYL0F+w==}
+    hasBin: true
+
   oxc-transform-react@0.145.0:
     resolution: {integrity: sha512-y8cfjow11WKvDekonySPVvRUvNuIvqNT0LZ0Aey6j5dsNUD6k4hy6Mae/SLmng5egmb1GdJS11GduJ+IoEAXEw==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -3745,6 +3764,10 @@ snapshots:
   '@fontsource-variable/instrument-sans@5.3.1': {}
 
   '@fontsource-variable/newsreader@5.3.1': {}
+
+  '@fontsource/dm-sans@5.3.1': {}
+
+  '@fontsource/instrument-sans@5.3.1': {}
 
   '@fontsource/space-mono@5.3.1': {}
 
@@ -5927,6 +5950,8 @@ snapshots:
       oniguruma-parser: 0.12.2
       regex: 6.1.0
       regex-recursion: 6.0.2
+
+  opentype.js@2.0.2: {}
 
   oxc-transform-react@0.145.0:
     optionalDependencies:

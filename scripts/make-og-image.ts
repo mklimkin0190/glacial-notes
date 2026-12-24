@@ -1,11 +1,45 @@
-import { existsSync, mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import opentype from 'opentype.js';
 import sharp from 'sharp';
 import { siteConfig as themeSiteConfig } from '../src/config/site';
 import { loadSiteContext } from './site-context';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
+
+/* ---------- 样式：改这里即可 ---------- */
+const PALETTES = {
+  dark: {
+    bgTop: '#1D222A', // 渐变：上
+    bgBottom: '#15181E', // 渐变：下
+    line: '#2A303A', // 底部分隔线
+    title: '#E8ECF1',
+    subtitle: '#9AA5B3',
+    accent: '#7FC3E6', // 图标、星星、网址
+  },
+  light: {
+    bgTop: '#FAFCFD',
+    bgBottom: '#E9EDF1',
+    line: '#DFE3E9',
+    title: '#2A2D33',
+    subtitle: '#575B62',
+    accent: '#1767A1',
+  },
+};
+const COLORS = PALETTES[process.env.OG_THEME === 'light' ? 'light' : 'dark'];
+const FONT_DIR = (pkg: string, file: string) => path.join(root, 'node_modules', '@fontsource', pkg, 'files', file);
+const FONTS = {
+  title: FONT_DIR('dm-sans', 'dm-sans-latin-500-normal.woff'),
+  subtitle: FONT_DIR('instrument-sans', 'instrument-sans-latin-400-normal.woff'),
+  mono: FONT_DIR('space-mono', 'space-mono-latin-400-normal.woff'),
+};
+const ICON_FILE = path.join(root, 'scripts', 'og-icon.svg'); // 细线图标
+const ICON_HEIGHT = 160; // 图标高度（左下角）
+const SUBTITLE_SPACING = 0.06; // 副标题字距（em），原版为 0.21
+/* -------------------------------------- */
+const W = 1200;
+const H = 630;
 
 function fail(message: string): never {
   console.error(`[daybook] ${message}`);
@@ -77,8 +111,29 @@ function parseModeArgs(argv: string[]): ModeOptions {
   return { content, theme, contentDir };
 }
 
-function escapeXml(value: string): string {
-  return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// 文字转成路径：不依赖系统字体，在任何机器上结果一致
+function loadFont(file: string): opentype.Font {
+  if (!existsSync(file)) fail(`找不到字体文件：${file}\n请先安装：pnpm add -D opentype.js @fontsource/dm-sans @fontsource/instrument-sans @fontsource/space-mono`);
+  const buf = readFileSync(file);
+  return opentype.parse(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength));
+}
+
+function textPath(
+  font: opentype.Font,
+  text: string,
+  x: number,
+  y: number,
+  size: number,
+  maxWidth: number,
+  opts: { letterSpacing?: number; align?: 'start' | 'end' } = {},
+): string {
+  const letterSpacing = opts.letterSpacing ?? 0;
+  // 文字过长时自动缩小字号
+  const width = font.getAdvanceWidth(text, size, { letterSpacing });
+  const fitted = width > maxWidth ? size * (maxWidth / width) : size;
+  const finalWidth = font.getAdvanceWidth(text, fitted, { letterSpacing });
+  const startX = opts.align === 'end' ? x - finalWidth : x;
+  return font.getPath(text, startX, y, fitted, { letterSpacing }).toPathData(2);
 }
 
 loadDotEnv();
@@ -92,30 +147,45 @@ if (options.content) {
 
 const context = await loadSiteContext(root, themeSiteConfig);
 const { siteConfig } = context;
-const title = escapeXml(siteConfig.title);
-const subtitle = escapeXml(siteConfig.subtitle || '日记与文章');
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+const title = siteConfig.title;
+const subtitle = siteConfig.subtitle || '';
+const siteUrl = (siteConfig as { url?: string }).url;
+const host = siteUrl ? new URL(siteUrl).host : '';
+
+// 图标：渲染为 PNG、裁掉空白边，放在左下角（与原版位置一致）
+if (!existsSync(ICON_FILE)) fail(`找不到图标：${ICON_FILE}`);
+const iconSvg = readFileSync(ICON_FILE, 'utf8')
+  .replace(/fill="#[0-9a-fA-F]{3,6}"/, `fill="${COLORS.accent}"`)
+  .replace(/width="[^"]*"/, 'width="1200"')
+  .replace(/height="[^"]*"/, 'height="1200"');
+const iconPng = await sharp(Buffer.from(iconSvg)).trim().resize({ height: ICON_HEIGHT }).png().toBuffer();
+const iconMeta = await sharp(iconPng).metadata();
+const iconH = iconMeta.height ?? ICON_HEIGHT;
+
+const titleFont = loadFont(FONTS.title);
+const subtitleFont = loadFont(FONTS.subtitle);
+const monoFont = loadFont(FONTS.mono);
+
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
   <defs>
-    <linearGradient id="page" x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0" stop-color="#EBEDEE" />
-      <stop offset="1" stop-color="#FDFBFB" />
+    <linearGradient id="page" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${COLORS.bgTop}" />
+      <stop offset="1" stop-color="${COLORS.bgBottom}" />
     </linearGradient>
   </defs>
-  <rect width="1200" height="630" fill="url(#page)" />
-  <path d="M0 560h1200" stroke="#E7E0E2" stroke-width="2" />
-  <g transform="translate(96 430)" fill="none" stroke="#BE4154" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M10 120c10-42 36-64 76-64s66 22 76 64" />
-    <path d="M26 120V44h120v76M26 84h120M86 24v96" />
-    <path d="M44 24h84l14 20H30z" />
-  </g>
-  <path d="M1024 176l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="#ED6EA0" />
-  <text x="96" y="214" fill="#2A2426" font-family="Georgia, 'Songti SC', serif" font-size="92" letter-spacing="2">${title}</text>
-  <text x="100" y="278" fill="#6A6065" font-family="Georgia, 'Songti SC', serif" font-size="28" letter-spacing="6">${subtitle}</text>
-  <text x="1104" y="532" fill="#BE4154" text-anchor="end" font-family="Georgia, serif" font-size="22">${escapeXml(siteConfig.author)} · est. ${siteConfig.since}</text>
+  <rect width="${W}" height="${H}" fill="url(#page)" />
+  <path d="M0 560h1200" stroke="${COLORS.line}" stroke-width="2" />
+  <path d="M1024 176l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="${COLORS.accent}" />
+  <path fill="${COLORS.title}" d="${textPath(titleFont, title, 96, 214, 92, 1008, { letterSpacing: 0.01 })}" />
+  ${subtitle ? `<path fill="${COLORS.subtitle}" d="${textPath(subtitleFont, subtitle, 100, 278, 28, 1004, { letterSpacing: SUBTITLE_SPACING })}" />` : ''}
+  ${siteConfig.author ? `<path fill="${COLORS.accent}" d="${textPath(monoFont, `${siteConfig.author} · ${siteConfig.since}`, 1104, 532, 22, 600, { align: 'end' })}" />` : ''}
 </svg>`;
 
 mkdirSync(context.publicDir, { recursive: true });
 const output = path.join(context.publicDir, 'og-default.png');
-await sharp(Buffer.from(svg)).png().toFile(output);
+await sharp(Buffer.from(svg))
+  .composite([{ input: iconPng, left: 96, top: 550 - iconH }])
+  .png()
+  .toFile(output);
 console.log(`[daybook] ${context.mode === 'content' ? '内容模式' : '主题模式'}：${path.relative(root, output)} written`);
