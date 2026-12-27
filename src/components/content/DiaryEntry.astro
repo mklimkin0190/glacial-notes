@@ -25,7 +25,7 @@ const plain =
         .trim()
     : stripMarkdown(stripMdx(entry.body));
 const locked = Boolean(entry.data.password);
-const foldable = !locked && plain.length > 300;
+const foldable = !locked && plain.length > 650;
 const draft = entry.data.draft && import.meta.env.DEV;
 const status = locked ? 'lockedDaily' : entry.data.pin ? 'pinnedDaily' : undefined;
 const showTitle = siteConfig.home.showTitles && !entry.data.hideHomeTitle && entry.data.title.trim().length > 0;
